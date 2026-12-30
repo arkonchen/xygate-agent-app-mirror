@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://xygate.xyz/downloads/codex/schemas/manifest.schema.json",
+  "$id": "https://xygate.xyz/download/codex/schemas/manifest.schema.json",
   "title": "xygate Codex Installer Manifest v1",
   "type": "object",
   "additionalProperties": false,

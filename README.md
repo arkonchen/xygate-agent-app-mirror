@@ -16,7 +16,8 @@ This repository never references or consumes any hosted `agentsmirror.com` or CA
 - `scripts/download-windows.ps1`, `scripts/store-link/`: Resolves, downloads, and verifies official Windows MSIX packages.
 - `scripts/build-manifest.sh`, `scripts/validate-manifest.py`: Generates and validates `SHA256SUMS.txt` and `manifest.json`.
 - `scripts/deploy-aliyun.sh`: Atomically publishes versioned assets and swaps `latest/manifest.json` last, pruning old versions.
-- `deploy/nginx-downloads.conf`: Nginx rate-limit, concurrency, Range, cache, and optional `secure_link` configuration.
+- `deploy/Caddyfile.downloads`: Live Caddy route snippet used on the Aliyun host (`/opt/new-api/downloads` mounted to `/srv/download`).
+- `deploy/nginx-downloads.conf`: Alternative Nginx rate-limit, concurrency, Range, cache, and optional `secure_link` template.
 
 ## Required GitHub Secrets
 
@@ -24,7 +25,7 @@ This repository never references or consumes any hosted `agentsmirror.com` or CA
 - `ALIYUN_USER`: Dedicated deploy user with write permission only on the downloads directory.
 - `ALIYUN_SSH_KEY`: Private SSH key for the deploy user.
 - `ALIYUN_SSH_PORT`: Optional SSH port (defaults to `22`).
-- `ALIYUN_TARGET_DIR`: Optional target root (defaults to `/var/www/xygate-downloads`).
+- `ALIYUN_TARGET_DIR`: Optional target root (defaults to `/opt/new-api/downloads`).
 
 Optional repository variables: `DOWNLOAD_BASE_URL`, `MANIFEST_URL`, `FALLBACK_BASE_URLS`, `KEEP_RELEASES`.
 

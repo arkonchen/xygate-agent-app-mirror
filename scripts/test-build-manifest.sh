@@ -44,8 +44,8 @@ with zipfile.ZipFile(arm_path, "w") as zf:
     zf.writestr("app/package.json", '{"version":"26.915.31029"}')
 PY
 
-DOWNLOAD_BASE_URL="https://xygate.xyz/downloads" \
-FALLBACK_BASE_URLS="https://backup.xygate.xyz/downloads" \
+DOWNLOAD_BASE_URL="https://xygate.xyz/download" \
+FALLBACK_BASE_URLS="https://backup.xygate.xyz/download" \
 PUBLISHED_AT="2026-12-31T01:00:00Z" \
 bash "$script_dir/build-manifest.sh" "$mac_dir" "$win_dir" "$out_dir"
 
@@ -63,7 +63,7 @@ assert m["version"] == "26.915.31029"
 assert m["artifacts"]["windows-x64"]["requiresAdmin"] is True
 assert m["artifacts"]["windows-arm64"]["requiresAdmin"] is False
 assert m["artifacts"]["macos-arm64"]["fallbackUrls"] == [
-    "https://backup.xygate.xyz/downloads/codex/26.915.31029/Codex-mac-arm64.dmg"
+    "https://backup.xygate.xyz/download/codex/26.915.31029/Codex-mac-arm64.dmg"
 ]
 assert len(m["artifacts"]["macos-arm64"]["sha256"]) == 64
 PY

@@ -4,7 +4,7 @@ set -euo pipefail
 publish_dir="${1:-dist/publish}"
 deploy_mode="${DEPLOY_MODE:-ssh}"
 keep_releases="${KEEP_RELEASES:-2}"
-target_dir="${ALIYUN_TARGET_DIR:-/var/www/xygate-downloads}"
+target_dir="${ALIYUN_TARGET_DIR:-/opt/new-api/downloads}"
 
 if ! [[ "$keep_releases" =~ ^[0-9]+$ ]] || [[ "$keep_releases" -lt 1 ]]; then
   echo "KEEP_RELEASES must be a positive integer, got: $keep_releases" >&2

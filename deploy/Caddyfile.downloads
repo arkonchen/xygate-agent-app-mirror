@@ -1,0 +1,34 @@
+# Matches the live /opt/new-api/Caddyfile on the Aliyun host.
+# /opt/new-api/downloads is bind-mounted read-only to /srv/download inside caddy:2-alpine.
+
+www.xygate.xyz {
+    redir https://xygate.xyz{uri} permanent
+}
+
+xygate.xyz {
+    handle /brand/* {
+        root * /srv
+        header Cache-Control "public, max-age=604800"
+        file_server
+    }
+
+    redir /download /download/ 302
+
+    handle /download/* {
+        root * /srv
+        @installers path_regexp installers (?i)\.(dmg|exe|msix|apk|zip)$
+        @codex_latest path /download/codex/latest/*
+        @codex_versioned path_regexp codex_ver ^/download/codex/[^/]+/[^/]+$
+        header @installers Content-Disposition "attachment"
+        header @codex_versioned Cache-Control "public, max-age=31536000, immutable"
+        header @codex_latest Cache-Control "no-cache, must-revalidate"
+        header /download/ Cache-Control "no-cache"
+        file_server
+    }
+
+    handle {
+        reverse_proxy new-api:3000 {
+            flush_interval -1
+        }
+    }
+}

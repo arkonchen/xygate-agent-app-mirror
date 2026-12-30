@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOWNLOAD_BASE_URL: ${{ vars.DOWNLOAD_BASE_URL || 'https://xygate.xyz/downloads' }}
-  MANIFEST_URL: ${{ vars.MANIFEST_URL || 'https://xygate.xyz/downloads/codex/latest/manifest.json' }}
+  DOWNLOAD_BASE_URL: ${{ vars.DOWNLOAD_BASE_URL || 'https://xygate.xyz/download' }}
+  MANIFEST_URL: ${{ vars.MANIFEST_URL || 'https://xygate.xyz/download/codex/latest/manifest.json' }}
   FALLBACK_BASE_URLS: ${{ vars.FALLBACK_BASE_URLS || '' }}
   KEEP_RELEASES: ${{ vars.KEEP_RELEASES || '2' }}
 
@@ -150,7 +150,7 @@ jobs:
           ALIYUN_HOST: ${{ secrets.ALIYUN_HOST }}
           ALIYUN_USER: ${{ secrets.ALIYUN_USER }}
           ALIYUN_SSH_PORT: ${{ secrets.ALIYUN_SSH_PORT || '22' }}
-          ALIYUN_TARGET_DIR: ${{ secrets.ALIYUN_TARGET_DIR || '/var/www/xygate-downloads' }}
+          ALIYUN_TARGET_DIR: ${{ secrets.ALIYUN_TARGET_DIR || '/opt/new-api/downloads' }}
           ALIYUN_SSH_KEY: ${{ secrets.ALIYUN_SSH_KEY }}
         run: |
           set -euo pipefail

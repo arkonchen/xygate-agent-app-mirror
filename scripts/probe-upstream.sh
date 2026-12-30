@@ -9,7 +9,7 @@ arm_dmg_url="https://persistent.oaistatic.com/codex-app-prod/Codex.dmg"
 x64_dmg_url="https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg"
 arm_appcast_url="https://persistent.oaistatic.com/codex-app-prod/appcast.xml"
 x64_appcast_url="https://persistent.oaistatic.com/codex-app-prod/appcast-x64.xml"
-manifest_url="${MANIFEST_URL:-https://xygate.xyz/downloads/codex/latest/manifest.json}"
+manifest_url="${MANIFEST_URL:-https://xygate.xyz/download/codex/latest/manifest.json}"
 force_release="${FORCE_RELEASE:-false}"
 out_manifest="${PROBE_MANIFEST_PATH:-probe-manifest.json}"
 
