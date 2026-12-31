@@ -196,8 +196,9 @@ def parse_store_line(path, identity):
             line = line.strip()
             if line.lower().startswith((identity + "_").lower()):
                 parts = line.split("\t", 1)
-                if len(parts) == 2 and parts[1].startswith("https://"):
+                if len(parts) == 2 and parts[1].startswith(("http://", "https://")):
                     moniker = parts[0].strip()
+                    print(f"Resolved store package: {moniker}", file=sys.stderr)
                     return {
                         "packageMoniker": moniker,
                         "msixVersion": extract_msix_version(moniker, identity),
