@@ -12,17 +12,30 @@ xygate.xyz {
         file_server
     }
 
+    handle / {
+        root * /srv/download/desktop
+        rewrite * /index.html
+        header Cache-Control "no-cache, must-revalidate"
+        file_server
+    }
+
     redir /download /download/ 302
+
+    handle /download/ {
+        root * /srv/download/desktop
+        rewrite * /index.html
+        header Cache-Control "no-cache, must-revalidate"
+        file_server
+    }
 
     handle /download/* {
         root * /srv
-        @installers path_regexp installers (?i)\.(dmg|exe|msix|apk|zip)$
-        @codex_latest path /download/codex/latest/*
-        @codex_versioned path_regexp codex_ver ^/download/codex/[^/]+/[^/]+$
+        @installers path_regexp installers (?i)\.(dmg|exe|msix|msi|apk|zip)$
+        @latest_meta path /download/codex/latest/* /download/desktop/latest/*
+        @versioned path_regexp versioned_pkg ^/download/(codex|desktop)/[^/]+/[^/]+$
         header @installers Content-Disposition "attachment"
-        header @codex_versioned Cache-Control "public, max-age=31536000, immutable"
-        header @codex_latest Cache-Control "no-cache, must-revalidate"
-        header /download/ Cache-Control "no-cache"
+        header @versioned Cache-Control "public, max-age=31536000, immutable"
+        header @latest_meta Cache-Control "no-cache, must-revalidate"
         file_server
     }
 
