@@ -39,6 +39,12 @@ xygate.xyz {
         file_server
     }
 
+    handle /v1/* {
+        reverse_proxy xygate-error-guard:3001 {
+            flush_interval -1
+        }
+    }
+
     handle {
         reverse_proxy new-api:3000 {
             flush_interval -1
